@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "paths": {
+    "/dental-news": {
+      "name": "/dental-news",
+      "lambdaFunction": "dontomapAPI",
+      "permissions": {
+        "setting": "open"
+      }
+    }
+  }
+}

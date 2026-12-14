@@ -1,0 +1,18 @@
+{
+  "lambdaLayers": [],
+  "permissions": {
+    "api": {
+      "dontoweb": [
+        "Query",
+        "Mutation"
+      ]
+    },
+    "auth": {
+      "dontoweb5cf06db6": [
+        "read",
+        "update",
+        "delete"
+      ]
+    }
+  }
+}

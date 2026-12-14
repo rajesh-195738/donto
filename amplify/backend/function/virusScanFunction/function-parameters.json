@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "storage": {
+      "s3e1d684a9": [
+        "read",
+        "update",
+        "delete"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}

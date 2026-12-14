@@ -1,0 +1,79 @@
+{
+  "local": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-dontoin-local-c5756-authRole",
+      "UnauthRoleArn": "arn:aws:iam::610578445261:role/amplify-dontoin-local-c5756-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::610578445261:role/amplify-dontoin-local-c5756-authRole",
+      "Region": "ap-south-1",
+      "DeploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+      "UnauthRoleName": "amplify-dontoin-local-c5756-unauthRole",
+      "StackName": "amplify-dontoin-local-c5756",
+      "StackId": "arn:aws:cloudformation:ap-south-1:610578445261:stack/amplify-dontoin-local-c5756/0fff0560-f77d-11f1-8e9f-0affdd8630d9",
+      "AmplifyAppId": "d2tj61yu1sp2x",
+      "APIGatewayAuthURL": "https://s3.amazonaws.com/amplify-dontoin-local-c5756-deployment/amplify-cfn-templates/api/APIGatewayAuthStack.json"
+    },
+    "categories": {
+      "auth": {
+        "dontoweb5cf06db6": {}
+      },
+      "function": {
+        "S3Trigger0349c041": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/S3Trigger0349c041-307a302b4446636a4c64-build.zip"
+        },
+        "addUserToGroup": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/addUserToGroup-4c2f2b424a736e61614b-build.zip"
+        },
+        "createRazorpayOrder": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/createRazorpayOrder-6c726456635372677251-build.zip"
+        },
+        "deleteClinicAccount": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/deleteClinicAccount-572b4554384d6262656b-build.zip"
+        },
+        "deleteDoctorAccount": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/deleteDoctorAccount-412b4d48484e34364658-build.zip"
+        },
+        "dontoDecrypt": {
+          "kmsKeyArn": "not-used-in-local",
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/dontoDecrypt-67555842363970793744-build.zip"
+        },
+        "dontomapAPI": {
+          "newsApiKey": "none",
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/dontomapAPI-7578486d756a2f4d4d37-build.zip"
+        },
+        "verifyRazorpayPayment": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/verifyRazorpayPayment-516d674d752f66594945-build.zip"
+        },
+        "virusScanFunction": {
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/virusScanFunction-5a306833586a52353752-build.zip"
+        },
+        "dontoweb5cf06db6": {},
+        "dontoweb": {},
+        "s3e1d684a9": {},
+        "sendEmailLambda": {
+          "senderEmail": "rajeshkannathiru10@gmail.com",
+          "deploymentBucketName": "amplify-dontoin-local-c5756-deployment",
+          "s3Key": "amplify-builds/sendEmailLambda-2f51304e634f316d4b52-build.zip"
+        }
+      },
+      "api": {
+        "dentalnewsapi": {},
+        "dontoweb": {},
+        "paymentapi": {},
+        "paymentverifyapi": {},
+        "SESMail": {}
+      },
+      "storage": {
+        "s3e1d684a9": {}
+      }
+    }
+  }
+}

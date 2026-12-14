@@ -1,0 +1,16 @@
+{
+  "lambdaLayers": [],
+  "permissions": {
+    "api": {
+      "dontoweb": [
+        "Query"
+      ]
+    }
+  },
+  "environmentVariableList": [
+    {
+      "cloudFormationParameterName": "kmsKeyArn",
+      "environmentVariableName": "KMS_KEY_ARN"
+    }
+  ]
+}

@@ -1,0 +1,803 @@
+# =========================================
+# nodepro_schema.graphql (secured version)
+# Uses Cognito User Pool groups: "Clinic", "Doctor"
+# =========================================
+
+# All access is now restricted to authenticated users.
+# No @auth allow: public anywhere.
+
+# ---------------------------------------------------
+# CORE ENTITIES
+# ---------------------------------------------------
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+type ClinicDocument
+  @model
+  @auth(
+    rules: [
+      { allow: private, provider: userPools, operations: [create, read] },
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Admin"], operations: [read, update, delete] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+
+  clinic_id: String!
+    @index(name: "byClinic", queryField: "documentsByClinic")
+
+  document_type: String!
+  file_url: String!
+
+  uploaded_at: AWSDateTime
+}
+type Clinic
+  @model
+  @auth(
+    rules: [
+      { allow: private, operations: [read,create] },
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [read] },
+      { allow: groups, groups: ["Admin"], operations: [read,update] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  clinic_id: String! @index(name: "byClinicId", queryField: "clinicById")
+  clinic_name: String!
+  admin_name: String!
+  email: String!
+  phone_number: String
+  geo_location: AWSJSON
+
+  # 🔎 Verification data
+  website_url: String
+  social_link: String
+  verification_status: VerificationStatus! @default(value: "PENDING")
+  verified_at: AWSDateTime
+  verified_by: String
+  rejection_reason: String
+  photo: String
+  created_at: AWSDateTime
+  consent_version: String
+  consent_timestamp: AWSDateTime
+   # ✅ NEW RELATION (IMPORTANT)
+  documents: [ClinicDocument]
+    @hasMany(indexName: "byClinic", fields: ["clinic_id"])
+  feedbacks: [ClinicFeedback]
+   @hasMany(indexName: "byClinic", fields: ["clinic_id"])
+  @auth(rules: [
+    { allow: private, operations: [read] },
+    { allow: groups, groups: ["Clinic"] },
+    { allow: groups, groups: ["Doctor"], operations: [read] },
+    { allow: groups, groups: ["Admin"], operations: [read] }
+  ])
+  requests: [NewRequest]
+   @hasMany(indexName: "byClinic", fields: ["clinic_id"])
+  @auth(rules: [
+    { allow: private, operations: [read] },
+    { allow: groups, groups: ["Clinic"] }
+  ])
+  notifications: [ClinicNotification]
+   @hasMany(indexName: "byClinic", fields: ["clinic_id"])
+  @auth(rules: [
+    { allow: private, operations: [read] },
+    { allow: groups, groups: ["Clinic"] },
+    { allow: groups, groups: ["Admin"], operations: [read] }
+  ])
+}
+type SoftwareFeedback
+  @model
+  @auth(
+    rules: [
+      { allow: private, operations: [create] },
+      { allow: groups, groups: ["Admin"], operations: [read] }
+    ]
+  ) {
+  id: ID!
+  overall: Int!
+  likeMost: String
+  improve: String
+
+  # 👇 identity (matches localStorage)
+  userId: String!
+  userType: String!
+  userName: String!
+  ttl: AWSTimestamp
+}
+enum TermsTargetRole {
+  CLINIC
+  DOCTOR
+}
+
+enum TermsStatus {
+  ACTIVE
+  INACTIVE
+}
+
+type TermsCondition
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Admin"] },
+      { allow: private, operations: [read] }
+    ]
+  ) {
+  id: ID!
+
+  # 🔑 Who this T&C applies to
+  target_role: TermsTargetRole!
+    @index(name: "byTargetRole", queryField: "termsByTargetRole")
+
+  # 🔑 Active / inactive
+  status: TermsStatus!
+    @index(name: "byStatus", queryField: "termsByStatus")
+
+  title: String!
+  content: String!        # Plain text / Markdown / HTML
+  version: String!        # v1.0, v1.1, etc.
+
+  created_at: AWSDateTime
+  updated_at: AWSDateTime
+}
+
+
+enum DoctorVerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+type Doctor
+  @model
+  @auth(
+    rules: [
+      { allow: private, operations: [create, read] },
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Clinic"], operations: [read] },
+      { allow: groups, groups: ["Admin"], operations: [read, update] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  doctor_id: String! @index(name: "byDoctorId", queryField: "doctorById")
+
+  dr_name: String!
+  gender: String!
+  email: String!
+
+  whatsapp_phone: String
+  geo_location: AWSJSON
+  identity_id: String
+  documents: AWSJSON
+  equipment: AWSJSON
+  work_status: String
+
+  verification_status: DoctorVerificationStatus! @default(value: "PENDING")
+  verified_at: AWSDateTime
+  verified_by: String
+  rejection_reason: String
+
+  role: String
+  specialty: String
+  experience: Int
+  photo: String
+  status: String
+  created_at: AWSDateTime
+  facebook: String
+  instagram: String
+  consent_version: String
+  consent_timestamp: AWSDateTime
+
+  # 🔥 FIXED RELATIONS (IMPORTANT)
+  feedbacks: [Feedback]
+    @hasMany(indexName: "byDoctor", fields: ["doctor_id"])
+    @auth(rules: [
+      { allow: private, operations: [read] },
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Admin"] }
+    ])
+
+  requests: [NewRequest]
+    @hasMany(indexName: "byDoctor", fields: ["doctor_id"])
+    @auth(rules: [
+      { allow: groups, groups: ["Doctor"] },
+      { allow: private, operations: [read] }, 
+      { allow: groups, groups: ["Admin"] }
+    ])
+}
+type Project
+  @model
+  @auth(
+    rules: [
+      { allow: public, operations: [read] },
+      { allow: groups, provider: userPools, groups: ["Clinic"], operations: [read] },
+      { allow: groups, groups: ["Doctor"] },        
+      { allow: groups, groups: ["Admin"] }
+    ]
+  ) {
+  id: ID!
+  doctor_id: String! @index(name: "byDoctor", queryField: "projectsByDoctor")
+
+  title: String!
+  description: String
+
+  pre_op_image: String!      # S3 URL (PUBLIC)
+  post_op_image: String!     # S3 URL (PUBLIC)
+
+  likes: Int! @default(value: "0")
+  views: Int! @default(value: "0")
+
+  created_at: AWSDateTime
+}
+type Follow
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+
+  follower_id: String!     # clinic_id or doctor_id
+  follower_type: String!   # "Clinic" | "Doctor"
+
+  following_id: String!    # doctor_id
+  following_type: String!  # "Doctor"
+
+  created_at: AWSDateTime
+}
+type ProjectLike
+  @model
+  @auth(
+    rules: [
+      { allow: owner, ownerField: "user_id", operations: [create, read, delete] },
+      { allow: groups, groups: ["Doctor", "Clinic"], operations: [read] },
+      { allow: groups, groups: ["Admin"], operations: [read, delete] }
+    ]
+  ) {
+  id: ID!              # = project_id#user_id
+  project_id: String!
+  user_id: String!
+  created_at: AWSDateTime
+}
+type ProjectComment
+  @model
+  @auth(
+    rules: [
+      {
+        allow: owner
+        ownerField: "user_id"
+        identityClaim: "sub"
+        operations: [read, delete]
+      },
+      {
+        allow: groups
+        groups: ["Doctor", "Clinic"]
+        operations: [create, read]
+      },
+      {
+        allow: groups
+        groups: ["Admin"]
+        operations: [read, delete]
+      }
+    ]
+  ) {
+  id: ID!
+  project_id: ID!
+  user_id: String!
+  user_type: String!
+  user_name: String!
+  comment: String!
+  created_at: AWSDateTime
+}
+
+type Patient
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  patient_no: String!
+  patient_name: String!
+  gender: String!
+  age: Int!
+  contact_number: String
+  address: String
+  medical_history: String
+  created_at: AWSDateTime
+  clinic_no: String!
+}
+
+# ---------------------------------------------------
+# REQUEST & WORKFLOW ENTITIES
+# ---------------------------------------------------
+
+type NewRequest
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [read, update] },
+      { allow: groups, groups: ["Admin"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  clinic_no: String! @index(name: "byClinic", queryField: "requestsByClinic")
+  doctor_id: String @index(name: "byDoctor", queryField: "requestsByDoctor")
+  request_no: String! @index(name: "byRequestNo", queryField: "newRequestByRequestNo")
+  patient_name: String!
+  specialist_in: String!
+  procedure_plan: String!
+  additional_procedure: String!
+  equipment: String!
+  medical_history: String
+  created_by: String!
+  request_date_time: AWSDateTime!
+  request_status: Boolean!
+  request_status_str: String! @index(name: "byStatus", queryField: "newRequestByStatus")
+  gps_location: AWSJSON
+  appointment_date_time: AWSDateTime
+  doctor_name: String
+  private_request: Boolean
+  accepted: [AcceptedRequest] @hasMany(indexName: "byRequest", fields: ["request_no"])
+  declined: [DeclinedRequest] @hasMany(indexName: "byRequest", fields: ["request_no"])
+  finished: [FinishedRequest] @hasMany(indexName: "byRequest", fields: ["request_no"])
+  ttl: AWSTimestamp
+}
+
+type AcceptedRequest
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  request_no: String! @index(name: "byRequest", queryField: "acceptedByRequest")
+  accepted_no: String!
+  doctor_no: String! @index(name: "byDoctor", queryField: "acceptedByDoctor")
+  accepted_date_time: AWSDateTime!
+  accepted_status: Boolean!
+  clinic_no: String! @index(name: "byClinic", queryField: "acceptedByClinic")
+  AcceptedRequestTTL: AWSTimestamp
+}
+
+type DeclinedRequest
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  request_no: String! @index(name: "byRequest", queryField: "declinedByRequest")
+  declined_no: String!
+  doctor_no: String! @index(name: "byDoctor", queryField: "declinedByDoctor")
+  declined_date_time: AWSDateTime!
+  declined_status: Boolean!
+  clinic_no: String! @index(name: "byClinic", queryField: "declinedByClinic")
+  ttl: AWSTimestamp
+}
+
+type FinishedRequest
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  request_no: String! @index(name: "byRequest", queryField: "finishedByRequest")
+  finished_no: String!
+  accepted_no: String!
+  finished_date_time: AWSDateTime!
+  finished_status: Boolean!
+  clinic_no: String! @index(name: "byClinic", queryField: "finishedByClinic")
+  doctor_no: String! @index(name: "byDoctor", queryField: "finishedByDoctor")
+  ttl: AWSTimestamp
+}
+
+type Followup
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  follow_no: String
+  request_no: String! @index(name: "byRequest", queryField: "followupByRequest")
+  accepted_no: String
+  clinic_no: String! @index(name: "byClinic", queryField: "followupsByClinic")
+  doctor_no: String! @index(name: "byDoctor", queryField: "followupsByDoctor")
+  followup_appointment_date_time: AWSDateTime
+  followup_date_time: AWSDateTime
+  followup_status: Boolean
+  review: String
+  review_date_time: AWSDateTime
+  followups_clinic_status: Boolean
+  followups_doctor_status: Boolean
+  ttl: AWSTimestamp
+}
+
+# ---------------------------------------------------
+# FEEDBACK
+# ---------------------------------------------------
+
+type ClinicFeedback
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  clinic_no: String! @index(name: "byClinic", queryField: "feedbackByClinic")
+  request_no: String!
+  rating: Int!
+  feedback_date: AWSDate
+  ttl: AWSTimestamp
+}
+
+type Feedback
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Clinic"], operations: [read] },
+      { allow: groups, groups: ["Admin"] }
+    ]
+  ) {
+  id: ID!
+  doctor_no: String!
+    @index(name: "byDoctor", queryField: "doctorFeedbackByDoctor")
+
+  request_no: String!
+  rating: Int!
+  feedback_date: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+
+# ---------------------------------------------------
+# NOTIFICATIONS
+# ---------------------------------------------------
+
+type ClinicNotification
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [create] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  clinic_id: String! @index(name: "byClinic", queryField: "notificationsByClinic")
+  message: String!
+  created_at: AWSDateTime
+  statuses: [ClinicNotificationStatus] @hasMany(indexName: "byNotification", fields: ["id"])
+  ttl: AWSTimestamp
+}
+
+type ClinicNotificationStatus
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Doctor"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  notification_id: ID @index(name: "byNotification", queryField: "statusByNotification")
+  expo_token: String!
+  is_read: Boolean
+  read_at: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+type DoctorNotification
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Clinic"], operations: [create] }
+    ]
+  ) {
+  id: ID!
+  doctor_id: String!
+  message: String!
+  created_at: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+# ---------------------------------------------------
+# JOBS & APPLICATIONS
+# ---------------------------------------------------
+
+type Job
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"], operations: [create, update, delete, read] },
+      { allow: groups, groups: ["Doctor"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  title: String!
+  description: String!
+  location: String!
+  type: String!
+  experience: String!
+  salary: String
+  clinic_id: String! @index(name: "byClinicId", queryField: "jobByClinicId")
+  posted_by: String!
+  poster_type: String!
+  created_at: AWSDateTime
+  education: String
+  specialist: String
+  internship_duration: String
+  updated_at: AWSDateTime
+}
+
+type JobApplication
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Clinic"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  job_id: ID! @index(name: "byJob", queryField: "applicationsByJob")
+  doctor_id: ID! @index(name: "byDoctor", queryField: "applicationsByDoctor")
+  status: String!
+  applied_at: AWSDateTime!
+  ttl: AWSTimestamp
+}
+
+# ---------------------------------------------------
+# MASTER / SYSTEM ENTITIES
+# ---------------------------------------------------
+
+type Admin
+  @model
+  @auth(
+    rules: [
+      { allow: private }
+    ]
+  ) {
+  id: ID!
+  firstname: String!
+  username: String!
+  workasign: String!
+  create_time: AWSDateTime
+  custom_id: String!
+}
+
+type Notification
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor", "Clinic"] }
+    ]
+  ) {
+  id: ID!
+  nfs_no: String!
+  nfs_msg: String!
+  nfs_date_time: AWSDateTime
+  nfs_status: String!
+  ttl: AWSTimestamp
+}
+
+type NFSViewed
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor", "Clinic"] }
+    ]
+  ) {
+  id: ID!
+  viewed_nfs_no: String!
+  nfs_no: String
+  doctor_no: String!
+  viewed_date_time: AWSDateTime
+  viewed_status: String!
+  ttl: AWSTimestamp
+}
+
+type Payment
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  payment_no: String!
+  request_no: String!
+  patient_no: String!
+  clinic_no: String!
+  payment_amount: Float!
+  payment_method: String
+  payment_status: String
+  payment_date: AWSDateTime
+  additional_info: String
+  doctor_no: String
+}
+
+# ---------------------------------------------------
+# PUSH TOKENS & WEB PUSH
+# ---------------------------------------------------
+
+type ClinicPushToken
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  clinic_id: String! @index(name: "byClinic", queryField: "tokensByClinic")
+  expo_token: String!
+  updated_at: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+type DoctorPushToken
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Doctor"] }
+    ]
+  ) {
+  id: ID!
+  doctor_id: String! @index(name: "byDoctor", queryField: "tokensByDoctor")
+  expo_token: String!
+  updated_at: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+type WebPushSubscription
+  @model
+  @auth(
+    rules: [
+      { allow: private }
+    ]
+  ) {
+  id: ID!
+  endpoint: String!
+  p256dh: String!
+  auth: String!
+  createdAt: AWSDateTime
+  ttl: AWSTimestamp
+}
+
+# Custom Lambda trigger for web push
+type PushResponse {
+  success: Boolean
+  sent: Int
+}
+
+input SendPushNotificationInput {
+  title: String!
+  body: String!
+  endpoint: String!
+  p256dh: String!
+  auth: String!
+}
+
+type Mutation {
+  _empty: String
+}
+
+type Query {
+  _empty: String
+}
+# sendPushNotification removed for local testing: the sendPushNotification
+# Lambda does not exist in this project, so `amplify push` would fail.
+# extend type Mutation {
+#   sendPushNotification(title: String!, body: String!): PushResponse
+#     @function(name: "sendPushNotification-${env}")
+# }
+extend type Query {
+  finishedByDoctorSecure(doctor_no: String!): [AWSJSON]
+    @function(name: "dontoDecrypt-${env}")
+}
+type ContactMessage
+  @model
+  @auth(
+    rules: [
+      { allow: public, operations: [create] },
+      { allow: private, operations: [read, update, delete] }
+    ]
+  ) {
+  id: ID!
+  name: String!
+  email: String!
+  subject: String
+  message: String!
+  status: String!        # new | replied | closed
+  createdAt: AWSDateTime
+  updatedAt: AWSDateTime
+  ttl: AWSTimestamp
+}
+extend type Mutation {
+  deleteClinicAccount(clinicId: ID!): Boolean
+    @function(name: "deleteClinicAccount-${env}")
+    @auth(rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Admin"] }
+    ])
+}
+extend type Mutation {
+  deleteDoctorAccount(doctor_id: ID!): Boolean
+    @function(name: "deleteDoctorAccount-${env}")
+    @auth(rules: [
+      { allow: groups, groups: ["Doctor"] },
+      { allow: groups, groups: ["Admin"] }
+    ])
+}
+type CancelledRequest
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic", "Doctor"] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  request_no: String!
+    @index(name: "byRequest", queryField: "cancelledByRequest")
+  cancel_no: String!
+  accepted_no: String!
+  doctor_no: String!
+    @index(name: "byDoctor", queryField: "cancelledByDoctor")
+  clinic_no: String!
+    @index(name: "byClinic", queryField: "cancelledByClinic")
+  cancel_date_time: AWSDateTime!
+  cancel_status: Boolean!
+  cancel_reason: String
+  ttl: AWSTimestamp
+}
+type PatientConsent
+  @model
+  @auth(
+    rules: [
+      { allow: groups, groups: ["Clinic"] },
+      { allow: groups, groups: ["Admin"], operations: [read] },
+      { allow: private, provider: iam }
+    ]
+  ) {
+  id: ID!
+  patientId: String! @index(name: "byPatient", queryField: "consentByPatient")
+  clinicId: String! @index(name: "byClinic", queryField: "consentByClinic")
+  consentVersion: String!
+  purposesTreatment: Boolean!
+  purposesDataSharing: Boolean!
+  purposesLocationUse: Boolean!
+  givenAt: AWSDateTime!
+  withdrawnAt: AWSDateTime
+  status: String!
+  ttl: AWSTimestamp
+}

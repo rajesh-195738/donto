@@ -1,0 +1,659 @@
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Clinic:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Doctor:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Patient:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  NewRequest:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  AcceptedRequest:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  DeclinedRequest:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  FinishedRequest:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Followup:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  ClinicFeedback:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Feedback:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  ClinicNotification:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  ClinicNotificationStatus:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  DoctorNotification:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Job:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  JobApplication:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  MasterLogin:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Notification:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  NFSViewed:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Payment:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  ClinicPushToken:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  DoctorPushToken:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  WebPushSubscription:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  SendPushNotificationInput:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      BillingMode: PAY_PER_REQUEST
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub
+        - ${ResourceName} From Stack ${AWS::StackName}
+        - ResourceName: Api
+      StageName: Prod
+      DefinitionBody:
+        openapi: '3.0'
+        info: {}
+        paths:
+          /patients:
+            get:
+              responses: {}
+      EndpointConfiguration: REGIONAL
+      TracingEnabled: true
+      Cors:
+        MaxAge: 5
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      AliasAttributes:
+        - email
+        - preferred_username
+      UserPoolName: !Sub ${AWS::StackName}-UserPool
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+  SetPatient:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !Sub
+        - ${ResourceName} From Stack ${AWS::StackName}
+        - ResourceName: SetPatient
+      StageName: Prod
+      DefinitionBody:
+        openapi: '3.0'
+        info: {}
+        paths:
+          /Patients:
+            post:
+              responses: {}
+      EndpointConfiguration: REGIONAL
+      TracingEnabled: true
+      Cors:
+        MaxAge: 5
+  SetFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: !Sub
+        - Stack ${AWS::StackName} Function ${ResourceName}
+        - ResourceName: SetFunction
+      CodeUri: src/Function2
+      Handler: index.handler
+      Runtime: nodejs18.x
+      MemorySize: 3008
+      Timeout: 30
+      Tracing: Active
+      Environment:
+        Variables:
+          SETPATIENT_API_URL: !Sub https://${SetPatient}.execute-api.${AWS::Region}.amazonaws.com/${SetPatient.Stage}
+      Events:
+        Patient:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Patient.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Doctor:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Doctor.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Clinic:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Clinic.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        NewRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt NewRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        AcceptedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt AcceptedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DeclinedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DeclinedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        FinishedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt FinishedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Followup:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Followup.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicFeedback:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicFeedback.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Feedback:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Feedback.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicNotification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicNotification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicNotificationStatus:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicNotificationStatus.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DoctorNotification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DoctorNotification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Job:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Job.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        JobApplication:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt JobApplication.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        MasterLogin:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt MasterLogin.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Notification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Notification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        NFSViewed:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt NFSViewed.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Payment:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Payment.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicPushToken:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicPushToken.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DoctorPushToken:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DoctorPushToken.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        WebPushSubscription:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt WebPushSubscription.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        SendPushNotificationInput:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt SendPushNotificationInput.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - execute-api:Invoke
+              Resource:
+                - !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${SetPatient}/${SetPatient.Stage}/*
+  SetFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${SetFunction}
+  GetFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Description: !Sub
+        - Stack ${AWS::StackName} Function ${ResourceName}
+        - ResourceName: GetFunction
+      CodeUri: src/Function
+      Handler: index.handler
+      Runtime: nodejs18.x
+      MemorySize: 3008
+      Timeout: 30
+      Tracing: Active
+      Environment:
+        Variables:
+          API_API_URL: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/${Api.Stage}
+      Events:
+        Patient:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Patient.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Doctor:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Doctor.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Clinic:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Clinic.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        NewRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt NewRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        AcceptedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt AcceptedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DeclinedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DeclinedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        FinishedRequest:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt FinishedRequest.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Followup:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Followup.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicFeedback:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicFeedback.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Feedback:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Feedback.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicNotification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicNotification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicNotificationStatus:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicNotificationStatus.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DoctorNotification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DoctorNotification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Job:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Job.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        JobApplication:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt JobApplication.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        MasterLogin:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt MasterLogin.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Notification:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Notification.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        NFSViewed:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt NFSViewed.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        Payment:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt Payment.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        ClinicPushToken:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt ClinicPushToken.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        DoctorPushToken:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt DoctorPushToken.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        WebPushSubscription:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt WebPushSubscription.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+        SendPushNotificationInput:
+          Type: DynamoDB
+          Properties:
+            Stream: !GetAtt SendPushNotificationInput.StreamArn
+            StartingPosition: TRIM_HORIZON
+            BatchSize: 1
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - execute-api:Invoke
+              Resource:
+                - !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/${Api.Stage}/*
+  GetFunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${GetFunction}

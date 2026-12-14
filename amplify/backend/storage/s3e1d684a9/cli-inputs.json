@@ -1,0 +1,13 @@
+{
+  "resourceName": "s3e1d684a9",
+  "policyUUID": "e1d684a9",
+  "bucketName": "dontoweb48ce86ca25f04ec9ad185f11d3a16828",
+  "storageAccess": "auth",
+  "guestAccess": [],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ",
+    "DELETE"
+  ],
+  "groupAccess": {}
+}

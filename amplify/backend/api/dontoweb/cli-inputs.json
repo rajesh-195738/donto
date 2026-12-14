@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "serviceConfiguration": {
+    "apiName": "dontoweb",
+    "serviceName": "AppSync",
+    "defaultAuthType": {
+      "mode": "API_KEY",
+      "expirationTime": 365,
+      "apiKeyExpirationDate": "2026-11-27T07:24:42.326Z",
+      "keyDescription": "Donto.in"
+    },
+    "additionalAuthTypes": [
+      {
+        "mode": "AMAZON_COGNITO_USER_POOLS",
+        "cognitoUserPoolId": "authdontoweb5cf06db6"
+      },
+      {
+        "mode": "AWS_IAM"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "paths": {
+    "/verify-payment": {
+      "name": "/verify-payment",
+      "lambdaFunction": "verifyRazorpayPayment",
+      "permissions": {
+        "setting": "private",
+        "auth": [
+          "create",
+          "read",
+          "update",
+          "delete"
+        ]
+      }
+    }
+  }
+}

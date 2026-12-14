@@ -1,0 +1,9 @@
+{
+  "lambdaLayers": [],
+  "environmentVariableList": [
+    {
+      "cloudFormationParameterName": "newsApiKey",
+      "environmentVariableName": "NEWS_API_KEY"
+    }
+  ]
+}

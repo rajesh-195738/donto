@@ -1,0 +1,106 @@
+{
+  "defaultDurationMs": 4000,
+  "banners": [
+    {
+      "key": "07 march dental conference.png",
+      "order": 1,
+      "title": "March Dental Conference",
+      "subtitle": "07 March · Register Today",
+      "link": "https://example.com/march-dental",
+      "overlayPosition": "center"
+    },
+    {
+      "key": "4th dental conferences.png",
+      "order": 2,
+      "title": "4th Dental Conference",
+      "subtitle": "Join Leading Dentists",
+      "button": {
+        "label": "View Details",
+        "url": "https://example.com/4th-dental"
+      },
+      "overlayPosition": "bottom-left"
+    },
+    {
+      "key": "55th annual meeting.png",
+      "order": 3,
+      "title": "55th Annual Dental Meeting",
+      "subtitle": "Global Experts · 2026",
+      "link": "https://example.com/55th-meeting",
+      "overlayPosition": "top-right"
+    },
+    {
+      "key": "dental congress.png",
+      "order": 4,
+      "title": "International Dental Congress",
+      "subtitle": "Innovation · Research · Care",
+      "overlayPosition": "center"
+    },
+    {
+      "key": "dental education.png",
+      "order": 5,
+      "title": "Dental Education Program",
+      "subtitle": "Upgrade Your Clinical Skills",
+      "link": "https://example.com/dental-education",
+      "overlayPosition": "bottom-right"
+    },
+    {
+      "key": "dental researcher.png",
+      "order": 6,
+      "title": "Dental Research Summit",
+      "subtitle": "Advancing Oral Science",
+      "overlayPosition": "top-left"
+    },
+    {
+      "key": "exhibition & conference.png",
+      "order": 7,
+      "title": "Dental Exhibition & Conference",
+      "subtitle": "Discover New Technologies",
+      "button": {
+        "label": "Explore Expo",
+        "url": "https://example.com/exhibition"
+      },
+      "overlayPosition": "center"
+    },
+    {
+      "key": "londo show.png",
+      "order": 8,
+      "title": "London Dental Show",
+      "subtitle": "International Dental Event",
+      "link": "https://example.com/london-show",
+      "overlayPosition": "bottom-left"
+    },
+    {
+      "key": "singapore dental show.png",
+      "order": 9,
+      "title": "Singapore Dental Show",
+      "subtitle": "Asia’s Premier Dental Expo",
+      "overlayPosition": "top-right"
+    },
+    {
+      "key": "world dental forum.png",
+      "order": 10,
+      "title": "World Dental Forum",
+      "subtitle": "Connect With Global Leaders",
+      "link": "https://example.com/world-forum",
+      "overlayPosition": "center"
+    },
+    {
+      "key": "clinical dentistry.png",
+      "order": 11,
+      "title": "Clinical Dentistry Conference",
+      "subtitle": "Hands-on Clinical Learning",
+      "overlayPosition": "bottom-right"
+    },
+    {
+      "key": "advanced dental care.png",
+      "order": 12,
+      "title": "Advanced Dental Care",
+      "subtitle": "Modern Techniques & Tools",
+      "button": {
+        "label": "Learn More",
+        "url": "https://example.com/advanced-care"
+      },
+      "overlayPosition": "top-left"
+    }
+  ]
+}

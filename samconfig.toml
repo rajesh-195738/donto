@@ -1,0 +1,11 @@
+version = 0.1
+
+[default.global.parameters]
+stack_name = "amplify-dontoweb-dev-c3f44-hostingamplifyhosting-HD8PL8HD5CI4"
+region = "ap-south-1"
+
+[default.sync.parameters]
+template_file = "/Users/aruvraa/Projects/DontoWeb/DontoWeb.yaml"
+s3_bucket = "amplify-dontoweb-dev-c3f44-deployment"
+dependency_layer = false
+watch = true

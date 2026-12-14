@@ -1,0 +1,436 @@
+{
+  "api": {
+    "SESMail": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "sendEmailLambda"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "dentalnewsapi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "dontomapAPI"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "dontoweb": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "dontoweb5cf06db6"
+        }
+      ],
+      "output": {
+        "authConfig": {
+          "additionalAuthenticationProviders": [
+            {
+              "authenticationType": "AMAZON_COGNITO_USER_POOLS",
+              "userPoolConfig": {
+                "userPoolId": "authdontoweb5cf06db6"
+              }
+            },
+            {
+              "authenticationType": "AWS_IAM"
+            }
+          ],
+          "defaultAuthentication": {
+            "apiKeyConfig": {
+              "apiKeyExpirationDate": "2026-11-27T07:24:42.326Z",
+              "apiKeyExpirationDays": 365,
+              "description": "Donto.in"
+            },
+            "authenticationType": "API_KEY"
+          }
+        }
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "AppSync"
+    },
+    "paymentapi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "createRazorpayOrder"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "paymentverifyapi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "verifyRazorpayPayment"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    }
+  },
+  "auth": {
+    "dontoweb5cf06db6": {
+      "customAuth": false,
+      "dependsOn": [
+        {
+          "attributes": [
+            "Arn",
+            "Name"
+          ],
+          "category": "function",
+          "resourceName": "addUserToGroup"
+        }
+      ],
+      "frontendAuthConfig": {
+        "mfaConfiguration": "OFF",
+        "mfaTypes": [
+          "SMS"
+        ],
+        "passwordProtectionSettings": {
+          "passwordPolicyCharacters": [],
+          "passwordPolicyMinLength": 8
+        },
+        "signupAttributes": [
+          "EMAIL"
+        ],
+        "socialProviders": [],
+        "usernameAttributes": [
+          "EMAIL"
+        ],
+        "verificationMechanisms": [
+          "EMAIL"
+        ]
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito"
+    }
+  },
+  "function": {
+    "S3Trigger0349c041": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "addUserToGroup": {
+      "build": true,
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "createRazorpayOrder": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "deleteClinicAccount": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "GraphQLAPIIdOutput",
+            "GraphQLAPIEndpointOutput",
+            "GraphQLAPIKeyOutput"
+          ],
+          "category": "api",
+          "resourceName": "dontoweb"
+        },
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "dontoweb5cf06db6"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "deleteDoctorAccount": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "GraphQLAPIIdOutput",
+            "GraphQLAPIEndpointOutput",
+            "GraphQLAPIKeyOutput"
+          ],
+          "category": "api",
+          "resourceName": "dontoweb"
+        },
+        {
+          "attributes": [
+            "UserPoolId"
+          ],
+          "category": "auth",
+          "resourceName": "dontoweb5cf06db6"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "dontoDecrypt": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "GraphQLAPIIdOutput",
+            "GraphQLAPIEndpointOutput",
+            "GraphQLAPIKeyOutput"
+          ],
+          "category": "api",
+          "resourceName": "dontoweb"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "dontomapAPI": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "sendEmailLambda": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "verifyRazorpayPayment": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "virusScanFunction": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "BucketName"
+          ],
+          "category": "storage",
+          "resourceName": "s3e1d684a9"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "hosting": {},
+  "parameters": {
+    "AMPLIFY_function_S3Trigger0349c041_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "S3Trigger0349c041"
+        }
+      ]
+    },
+    "AMPLIFY_function_S3Trigger0349c041_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "S3Trigger0349c041"
+        }
+      ]
+    },
+    "AMPLIFY_function_addUserToGroup_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "addUserToGroup"
+        }
+      ]
+    },
+    "AMPLIFY_function_addUserToGroup_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "addUserToGroup"
+        }
+      ]
+    },
+    "AMPLIFY_function_createRazorpayOrder_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "createRazorpayOrder"
+        }
+      ]
+    },
+    "AMPLIFY_function_createRazorpayOrder_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "createRazorpayOrder"
+        }
+      ]
+    },
+    "AMPLIFY_function_deleteClinicAccount_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "deleteClinicAccount"
+        }
+      ]
+    },
+    "AMPLIFY_function_deleteClinicAccount_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "deleteClinicAccount"
+        }
+      ]
+    },
+    "AMPLIFY_function_deleteDoctorAccount_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "deleteDoctorAccount"
+        }
+      ]
+    },
+    "AMPLIFY_function_deleteDoctorAccount_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "deleteDoctorAccount"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontoDecrypt_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontoDecrypt"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontoDecrypt_kmsKeyArn": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontoDecrypt"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontoDecrypt_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontoDecrypt"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontomapAPI_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontomapAPI"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontomapAPI_newsApiKey": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontomapAPI"
+        }
+      ]
+    },
+    "AMPLIFY_function_dontomapAPI_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "dontomapAPI"
+        }
+      ]
+    },
+    "AMPLIFY_function_sendEmailLambda_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "sendEmailLambda"
+        }
+      ]
+    },
+    "AMPLIFY_function_sendEmailLambda_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "sendEmailLambda"
+        }
+      ]
+    },
+    "AMPLIFY_function_sendEmailLambda_senderEmail": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "sendEmailLambda"
+        }
+      ]
+    },
+    "AMPLIFY_function_verifyRazorpayPayment_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "verifyRazorpayPayment"
+        }
+      ]
+    },
+    "AMPLIFY_function_verifyRazorpayPayment_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "verifyRazorpayPayment"
+        }
+      ]
+    },
+    "AMPLIFY_function_virusScanFunction_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "virusScanFunction"
+        }
+      ]
+    },
+    "AMPLIFY_function_virusScanFunction_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "virusScanFunction"
+        }
+      ]
+    }
+  },
+  "storage": {
+    "s3e1d684a9": {
+      "dependsOn": [],
+      "providerPlugin": "awscloudformation",
+      "service": "S3"
+    }
+  }
+}
